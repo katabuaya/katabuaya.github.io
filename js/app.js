@@ -36,12 +36,17 @@
 
   // ---------- nav & bar beli ----------
   const nav = $('#nav'), bar = $('#bar-beli');
-  const pembuka = $('#pembuka'), penutup = $('#penutup');
-  let lewatPembuka = false, diPenutup = false;
-  new IntersectionObserver(([e]) => { lewatPembuka = !e.isIntersecting; segarkan(); }, { threshold: 0, rootMargin: '-60% 0px 0px 0px' }).observe(pembuka);
+  const penutup = $('#penutup');
+  // bar beli: muncul setelah lewat layar pertama, sembunyi kalau tombol beli asli lagi kelihatan
+  let diPenutup = false; const beliTampil = new Set();
   new IntersectionObserver(([e]) => { diPenutup = e.isIntersecting; segarkan(); }, { threshold: 0.15 }).observe(penutup);
-  function segarkan() { bar.classList.toggle('tampil', lewatPembuka && !diPenutup); }
-  const onScroll = () => nav.classList.toggle('solid', scrollY > 24);
+  const beliIO = new IntersectionObserver((es) => {
+    es.forEach((e) => { e.isIntersecting ? beliTampil.add(e.target) : beliTampil.delete(e.target); });
+    segarkan();
+  });
+  $$('.beli, .tg-besar').forEach((el) => beliIO.observe(el));
+  function segarkan() { bar.classList.toggle('tampil', scrollY > innerHeight * 1.1 && !diPenutup && beliTampil.size === 0); }
+  const onScroll = () => { nav.classList.toggle('solid', scrollY > 24); segarkan(); };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   // ---------- muncul saat discroll ----------
@@ -85,6 +90,7 @@
   function carousel(root) {
     const track = $('.geser', root), slides = $$('.slide', track);
     const titik = $('.titik', root), hitung = $('.hitung', root);
+    const toc = root.dataset.toc ? document.getElementById(root.dataset.toc) : null;
     const dots = slides.map((_, i) => {
       const b = document.createElement('button');
       b.type = 'button'; b.setAttribute('aria-label', `Ke ${i + 1}`);
@@ -106,6 +112,10 @@
       slides.forEach((s, i) => s.classList.toggle('aktif', i === best));
       dots.forEach((d, i) => d.classList.toggle('aktif', i === best));
       if (hitung) hitung.textContent = `${best + 1} / ${slides.length}`;
+      if (toc) {
+        const lbl = $('.isi-vol', toc); if (lbl) lbl.textContent = `Vol. ${best + 1}`;
+        $$('.toc[data-vol]', toc).forEach((u) => { u.hidden = Number(u.dataset.vol) !== best + 1; });
+      }
     }
     let raf = 0;
     track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(cek); }, { passive: true });
@@ -123,21 +133,4 @@
   // testimoni: baca semua
   $$('.testi-buka').forEach((b) => b.addEventListener('click', () => b.closest('.testi').classList.add('buka')));
 
-  // ---------- gerbang 18+ ----------
-  const gerbang = $('#gerbang'), isi = $$('.kamar-isi');
-  let sudah = false;
-  try { sudah = sessionStorage.getItem('kb18') === '1'; } catch (e) {}
-  function buka(gulir) {
-    gerbang.hidden = true;
-    isi.forEach((el) => { el.hidden = false; });
-    $$('#teknik img[data-src]').forEach((img) => {
-      img.src = img.dataset.src; img.removeAttribute('data-src');
-      if (img.parentElement.classList.contains('buku')) setPantul(img);
-    });
-    $$('#teknik [data-carousel]').forEach((c) => c._cek && c._cek());
-    try { sessionStorage.setItem('kb18', '1'); } catch (e) {}
-    if (gulir) $('#teknik').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-  }
-  $('#masuk').addEventListener('click', () => buka(true));
-  if (sudah) buka(false);
 })();

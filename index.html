@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
 <link rel="preload" href="media/satin-poster.webp" as="image">
-<link rel="stylesheet" href="css/site.css?v=3">
+<link rel="stylesheet" href="css/site.css?v=5">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body data-zona="pembuka">
@@ -39,6 +39,11 @@
 <!-- LAYAR PERTAMA -->
 <section class="s pembuka" id="pembuka" data-zona="pembuka">
   <div class="wrap pembuka-isi">
+    <div class="pita-tt" id="pita-tt" role="note" hidden>
+      <span>Buka dari TikTok? Ketuk <b>•••</b> di kanan atas, lalu <b>Buka di browser</b>, biar semua tombol langsung jalan.</span>
+      <svg class="tt-panah" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      <button type="button" class="tt-tutup" aria-label="Tutup petunjuk">×</button>
+    </div>
     <div class="logo-wrap muncul"><div class="logo" role="img" aria-label="Logo Buaya: sosok pria memegang cambuk"></div></div>
     <h1 class="judul muncul">
       <span class="judul-a">Berhenti jadi Good Boy yang kalah.</span>
@@ -118,6 +123,7 @@
     <div class="beli">
       <p class="beli-harga">Rp100.000 <span>dapat 4 ebook</span></p>
       <a class="btn btn-wide" href="https://lynk.id/resepstef/4x431dxkp550/checkout" rel="noopener">Beli Paket Vol. 1–4</a>
+      <p class="tt-catatan" hidden>Kalau muncul "Buka tautan di browser", ketuk ••• di kanan atas → Buka di browser.</p>
     </div>
   </div>
 </section>
@@ -153,6 +159,7 @@
     <div class="beli">
       <p class="beli-harga">Rp50.000 <span>1 ebook</span></p>
       <a class="btn btn-wide" href="https://lynk.id/resepstef/5lzzvlmkrjnn/checkout" rel="noopener">Beli Vol. 5</a>
+      <p class="tt-catatan" hidden>Kalau muncul "Buka tautan di browser", ketuk ••• di kanan atas → Buka di browser.</p>
     </div>
   </div>
 </section>
@@ -177,6 +184,7 @@
     <div class="beli">
       <p class="beli-harga">Rp200.000 <span>dapat 3 ebook · khusus dewasa</span></p>
       <a class="btn btn-wide" href="https://lynk.id/resepstef/2w1y92j17r12/checkout" rel="noopener">Beli Paket Teknik Buaya</a>
+      <p class="tt-catatan" hidden>Kalau muncul "Buka tautan di browser", ketuk ••• di kanan atas → Buka di browser.</p>
     </div>
   </div>
 </section>
@@ -285,6 +293,6 @@
   <a class="btn btn-kecil" href="#paket">Lihat kitab</a>
 </div>
 
-<script src="js/app.js?v=3" defer></script>
+<script src="js/app.js?v=5" defer></script>
 </body>
 </html>

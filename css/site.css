@@ -349,3 +349,16 @@ main,.footer{position:relative;z-index:2}
   .produk-bawah{margin-inline:auto}
 }
 @media (prefers-reduced-motion:reduce){.tg-besar{animation:none}}
+
+/* ===== v5: petunjuk buka di browser (khusus TikTok) ===== */
+.pita-tt{display:grid;grid-template-columns:minmax(0,1fr) 22px 32px;align-items:center;gap:8px;width:100%;max-width:460px;padding:10px 6px 10px 14px;border-radius:14px;
+  border:1px solid rgb(232 36 124/.5);background:linear-gradient(120deg,rgb(232 36 124/.24),rgb(74 10 28/.6));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  color:var(--ink);font-size:13.5px;line-height:1.4;text-align:left}
+.pita-tt[hidden]{display:none}
+.pita-tt b{font-weight:700;color:#fff}
+.tt-panah{width:22px;height:22px;fill:none;stroke:var(--rose);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;align-self:start;animation:tunjuk 1.6s ease-in-out infinite}
+@keyframes tunjuk{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-3px)}}
+.tt-tutup{width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--muted);font:300 22px/1 var(--f-sans);cursor:pointer}
+.tt-catatan{font-size:12.5px;line-height:1.45;color:var(--ink-2);opacity:.85}
+.tt-catatan[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.tt-panah{animation:none}}

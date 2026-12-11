@@ -133,4 +133,22 @@
   // testimoni: baca semua
   $$('.testi-buka').forEach((b) => b.addEventListener('click', () => b.closest('.testi').classList.add('buka')));
 
+
+  // ---------- khusus dibuka dari TikTok: petunjuk buka di browser ----------
+  (function petunjukTikTok() {
+    const diTikTok = /musical_ly|BytedanceWebview|TikTok|trill_/i.test(navigator.userAgent) || /[?&]tiktok=1/.test(location.search);
+    if (!diTikTok) return;
+    document.documentElement.classList.add('tiktok');
+    $$('.tt-catatan').forEach((p) => { p.hidden = false; });
+    const pita = $('#pita-tt');
+    if (!pita) return;
+    let ditutup = false;
+    try { ditutup = sessionStorage.getItem('kbPitaTT') === '1'; } catch (e) {}
+    if (ditutup) return;
+    pita.hidden = false;
+    $('.tt-tutup', pita).addEventListener('click', () => {
+      pita.hidden = true;
+      try { sessionStorage.setItem('kbPitaTT', '1'); } catch (e) {}
+    });
+  })();
 })();
